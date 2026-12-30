@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collector Catalog — Unofficial Checklist for Smiski</title>
+  <!-- Tailwind CSS for responsive layout and spacing -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter font for crisp editorial readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       THEME DESIGN TOKENS (LIGHT MINT/SAGE/CREAM + DARK GLOW MODE)
+       ===================================================================== */
+    :root {
+      --bg-paper: #f3f7ec;
+      --bg-surface: #ffffff;
+      --bg-tint: #e7f0da;
+      --bg-tint-soft: #eef4e5;
+      --border-line: #d4e2c2;
+      --border-strong: #b8d98b;
+      --text-ink: #1e2b1b;
+      --text-muted: #52644d;
+      --accent: #4a6b3b;
+      --accent-hover: #3c582f;
+      --accent-soft: #e2edd2;
+      --glow-mint: #b8d98b;
+      --glow-chartreuse: #96c263;
+      --card-shadow: 0 1px 2px rgba(30, 43, 27, 0.04);
+      --focus-ring: rgba(150, 194, 99, 0.45);
+    }
+
+    html.glow-mode {
+      --bg-paper: #121814;
+      --bg-surface: #19221c;
+      --bg-tint: #202c24;
+      --bg-tint-soft: #1d2720;
+      --border-line: #2d3e32;
+      --border-strong: #7fa858;
+      --text-ink: #e5f4d3;
+      --text-muted: #98b08e;
+      --accent: #96c263;
+      --accent-hover: #b8d98b;
+      --accent-soft: #263628;
+      --glow-mint: #b8d98b;
+      --glow-chartreuse: #a7d96c;
+      --card-shadow: 0 0 0 1px rgba(150, 194, 99, 0.06);
+      --focus-ring: rgba(184, 217, 139, 0.45);
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-paper { background-color: var(--bg-paper); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-tint { background-color: var(--bg-tint); }
+    .bg-tint-soft { background-color: var(--bg-tint-soft); }
+    .border-line { border-color: var(--border-line); }
+    .border-strong { border-color: var(--border-strong); }
+    .text-ink { color: var(--text-ink); }
+    .text-muted { color: var(--text-muted); }
+    .bg-accent { background-color: var(--accent); }
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .bg-glow { background-color: var(--glow-chartreuse); }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    html.glow-mode .btn-primary {
+      color: #121814;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-ink);
+      border: 1px solid var(--border-line);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-tint-soft);
+      border-color: var(--border-strong);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .glow-dot {
+      box-shadow: 0 0 0 0 rgba(150, 194, 99, 0.4);
+    }
+    html.glow-mode .glow-dot {
+      box-shadow: 0 0 10px rgba(184, 217, 139, 0.8);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-paper); }
+    ::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- =====================================================================
+       STICKY TOP HEADER, LIVE SCOPE PROGRESS BAR, & INDIVIDUAL TABS
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-glow glow-dot shrink-0"></span>
+          <div>
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight text-ink leading-tight">
+              Collector Catalog
+            </h1>
+            <p class="text-[11px] text-muted">
+              Unofficial Checklist for Smiski
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="btnGlowMobile"
+          type="button"
+          class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium btn-secondary transition"
+          aria-label="Toggle Glow Mode"
+        >
+          <svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span>Glow</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btnGlowDesktop"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium btn-secondary transition"
+          title="Switch between mint-paper and glow-in-the-dark mode"
+        >
+          <svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="glowToggleLabel">Glow Mode</span>
+        </button>
+
+        <button
+          id="btnOpenScope"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium btn-secondary transition"
+        >
+          <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span>Collection Scope</span>
+        </button>
+
+        <button
+          id="btnOpenBackup"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium btn-secondary transition"
+        >
+          <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Backup / Sync</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Scope Progress Strip -->
+    <div class="border-t border-line bg-surface">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <div class="flex items-center justify-between sm:justify-start gap-3 shrink-0">
+          <span class="text-[11px] uppercase tracking-wider font-medium text-muted">Active Scope</span>
+          <span id="headerProgressText" class="text-xs font-semibold text-ink tabular">
+            0 / 0 unique &bull; 0%
+          </span>
+        </div>
+        <div class="flex-1 h-2 bg-tint rounded-full overflow-hidden border border-line">
+          <div id="headerProgressBar" class="h-full bg-accent transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="hidden md:flex items-center gap-4 text-[11px] text-muted tabular shrink-0">
+          <span id="headerWishlistStat">0 wishlist</span>
+          <span id="headerOwnedStat">Owned: 0 unique &bull; 0 w/ dupes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Individual Collection Tabs Bar -->
+    <nav aria-label="Individual Series and Collection Tabs" class="border-t border-line bg-paper">
+      <div id="mainTabBar" class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5">
+        <!-- Populated dynamically with one tab per individual series and collection -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT (OVERVIEW & INDIVIDUAL COLLECTION TAB VIEW)
+       ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- Overview Dashboard -->
+    <section id="overviewView" class="space-y-5 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold text-ink">Collection Overview</h2>
+          <p class="text-xs text-muted mt-0.5">
+            Click any individual series or collection tab above or card below to open its checklist directly.
+          </p>
+        </div>
+        <button id="btnOverviewEditScope" type="button" class="self-start sm:self-auto text-xs font-medium text-accent hover:underline">
+          Adjust Collection Scope
+        </button>
+      </div>
+
+      <div id="overviewStatsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <div id="overviewCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Individual Collection Checklist View -->
+    <section id="checklistView" class="space-y-4">
+      <div class="bg-surface border border-line rounded-lg p-3.5 sm:p-4 space-y-3" style="box-shadow: var(--card-shadow);">
+        <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search inside this collection..."
+              class="w-full pl-9 pr-3 py-2 rounded-md bg-paper border border-line text-sm text-ink placeholder:text-muted/80 transition"
+            />
+          </div>
+
+          <div id="statusFilterGroup" class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Status filter">
+            <button type="button" data-status="all" class="status-btn px-3 py-1.5 rounded-md text-xs font-medium border transition">All</button>
+            <button type="button" data-status="collected" class="status-btn px-3 py-1.5 rounded-md text-xs font-medium border transition">Collected</button>
+            <button type="button" data-status="missing" class="status-btn px-3 py-1.5 rounded-md text-xs font-medium border transition">Missing</button>
+            <button type="button" data-status="wishlist" class="status-btn px-3 py-1.5 rounded-md text-xs font-medium border transition">Wishlist</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-muted pt-0.5">
+          <span id="activeTabTitle" class="font-medium text-ink">Collection</span>
+          <span id="resultsCount" class="tabular">Showing 0 items</span>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+      <div id="emptyState" class="hidden bg-surface border border-dashed border-line rounded-lg py-16 px-4 text-center">
+        <svg class="w-8 h-8 text-muted mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h3 class="text-sm font-semibold text-ink">No matching items in this collection</h3>
+        <p class="text-xs text-muted mt-1 max-w-sm mx-auto">
+          Try clearing your search or switching status filters.
+        </p>
+        <button id="btnResetFilters" type="button" class="mt-4 px-3.5 py-1.5 rounded-md text-xs font-medium btn-primary transition">
+          Reset filters
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden file input used when uploading a user photo to any item card -->
+  <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+
+  <!-- =====================================================================
+       FOOTER & LEGAL DISCLAIMER
+       ===================================================================== -->
+  <footer class="mt-12 border-t border-line bg-surface">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted">
+      <p class="max-w-2xl leading-relaxed">
+        Independent, fan-made tracker. Not affiliated with, endorsed by, or sponsored by Dreams Inc. All trademarks belong to their respective owners. No official product photography is included.
+      </p>
+      <p class="shrink-0">
+        Data and uploaded photos remain privately on this device.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: PERSONALIZED COLLECTION SCOPE (ONBOARDING & SETTINGS)
+       ===================================================================== -->
+  <div id="scopeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="bg-surface border border-line rounded-lg max-w-2xl w-full max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-line flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-ink">Personalize your collection</h2>
+          <p class="text-xs text-muted mt-0.5">
+            Select the categories, edition focus, and individual series you collect so your total count and tabs match your exact goal.
+          </p>
+        </div>
+        <button id="btnCloseScope" type="button" aria-label="Close modal" class="p-1 rounded-md text-muted hover:text-ink hover:bg-tint-soft transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 py-5 overflow-y-auto space-y-6">
+        <div class="p-3.5 rounded-md bg-paper border border-line space-y-2">
+          <span class="block text-[11px] uppercase tracking-wider font-medium text-muted">Edition Focus</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-md bg-surface border border-line cursor-pointer text-xs font-medium text-ink">
+              <input type="radio" name="secretMode" value="include" class="accent-[#4a6b3b]" />
+              <span>All (Regular + Secret)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-md bg-surface border border-line cursor-pointer text-xs font-medium text-ink">
+              <input type="radio" name="secretMode" value="only" class="accent-[#4a6b3b]" />
+              <span>Secrets only</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-md bg-surface border border-line cursor-pointer text-xs font-medium text-ink">
+              <input type="radio" name="secretMode" value="exclude" class="accent-[#4a6b3b]" />
+              <span>Regular only</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <span class="block text-[11px] uppercase tracking-wider font-medium text-muted">Categories</span>
+          <div id="scopeCategoriesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t border-line">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] uppercase tracking-wider font-medium text-muted">Individual Series &amp; Collections</span>
+            <div class="flex items-center gap-2 text-xs">
+              <button id="btnScopeSelectAll" type="button" class="text-accent hover:underline font-medium">Select all</button>
+              <span class="text-muted">/</span>
+              <button id="btnScopeClearAll" type="button" class="text-muted hover:text-ink font-medium">Clear</button>
+            </div>
+          </div>
+          <div id="scopeSeriesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-line bg-paper flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-b-lg">
+        <p id="scopePreviewCount" class="text-xs text-muted tabular">
+          0 items included in your total target
+        </p>
+        <button id="btnSaveScope" type="button" class="px-4 py-2 rounded-md text-xs font-medium btn-primary transition">
+          Save collection scope
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: BACKUP & SYNC (JSON FILE + SHARE CODE)
+       ===================================================================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="bg-surface border border-line rounded-lg max-w-lg w-full flex flex-col">
+      <div class="px-6 py-4 border-b border-line flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-ink">Backup &amp; Sync</h2>
+          <p class="text-xs text-muted mt-0.5">
+            Export a JSON backup file or copy a lightweight share code to transfer your collection between devices with no account.
+          </p>
+        </div>
+        <button id="btnCloseBackup" type="button" aria-label="Close modal" class="p-1 rounded-md text-muted hover:text-ink hover:bg-tint-soft transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 py-5 space-y-5">
+        <div class="space-y-3">
+          <span class="block text-[11px] uppercase tracking-wider font-medium text-muted">JSON File Backup</span>
+          <label class="flex items-center gap-2 text-xs text-ink cursor-pointer select-none">
+            <input id="chkIncludePhotos" type="checkbox" class="accent-[#4a6b3b]" />
+            <span>Include uploaded photos in JSON export (larger file)</span>
+          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnExportJson" type="button" class="px-3.5 py-2 rounded-md text-xs font-medium btn-primary transition">
+              Export JSON
+            </button>
+            <label for="inputImportJson" class="cursor-pointer px-3.5 py-2 rounded-md text-xs font-medium btn-secondary transition">
+              Import JSON
+            </label>
+            <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+
+        <hr class="border-line" />
+
+        <div class="space-y-2.5">
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider font-medium text-muted">Lightweight Share Code</span>
+            <p class="text-[11px] text-muted mt-0.5">
+              Transfers your scope, checkmarks, duplicates, wishlist, and notes. Uploaded photos are excluded so the code stays compact.
+            </p>
+          </div>
+          <textarea
+            id="shareCodeTextarea"
+            rows="3"
+            placeholder="Paste a share code here to load..."
+            class="w-full p-2.5 rounded-md bg-paper border border-line text-[11px] font-mono text-ink break-all"
+          ></textarea>
+          <div class="flex items-center justify-end gap-2">
+            <button id="btnCopyShareCode" type="button" class="px-3.5 py-1.5 rounded-md text-xs font-medium btn-secondary transition">
+              Copy code
+            </button>
+            <button id="btnLoadShareCode" type="button" class="px-3.5 py-1.5 rounded-md text-xs font-medium btn-primary transition">
+              Load code
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-md btn-primary text-xs font-medium shadow-md">
+    Saved
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CATALOG DATA: EVERY INDIVIDUAL SERIES & ITEM COLLECTION
+       ===================================================================== */
+    const CATEGORIES = [
+      { id: 'original_series', label: 'Original Mini Figures (Series 1–4)', desc: 'Individual Series 1, Series 2, Series 3, and Series 4 blind-box lines' },
+      { id: 'themed_series', label: 'Themed Blind-Box Series', desc: 'Bath, Toilet, Living, Bed, Yoga, Cheer, Museum, @Work, Dressing, Exercising, Moving, Sunday, Birthday, Construction' },
+      { id: 'hippers_seasonal', label: 'Hippers & Hanging Figures', desc: 'SMISKI HIPPERS and SMISKI HANGING FIGURE -Christmas Style-' },
+      { id: 'straps_charms', label: 'Straps & Charms', desc: 'Strap Accessories Series 1, Series 2, Series 3, Series 4, and Reflector Charm' },
+      { id: 'plush_accessories', label: 'Plush, Touch Light & Everyday Items', desc: 'SMISKI Plush, Touch Light, Toothbrush Stands, Sensor Light, and Bobbing Head' }
+    ];
+
+    /**
+     * Ordered list of every individual collection/series so each gets its own
+     * clickable tab in the top navigation bar.
+     */
+    const INDIVIDUAL_COLLECTIONS = [
+      { key: 'Series 1', label: 'Series 1', category: 'original_series', note: 'Original Series 1' },
+      { key: 'Series 2', label: 'Series 2', category: 'original_series', note: 'Original Series 2' },
+      { key: 'Series 3', label: 'Series 3', category: 'original_series', note: 'Original Series 3' },
+      { key: 'Series 4', label: 'Series 4', category: 'original_series', note: 'Original Series 4' },
+
+      { key: 'Bath Series', label: 'Bath Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Toilet Series', label: 'Toilet Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Living Series', label: 'Living Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Bed Series', label: 'Bed Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Yoga Series', label: 'Yoga Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Cheer Series', label: 'Cheer Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Museum Series', label: 'Museum Series', category: 'themed_series', note: 'Themed Series' },
+      { key: '@Work Series', label: '@Work Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Dressing Series', label: 'Dressing Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Exercising Series', label: 'Exercising Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Moving Series', label: 'Moving Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Sunday Series', label: 'Sunday Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Birthday Series', label: 'Birthday Series', category: 'themed_series', note: 'Themed Series' },
+      { key: 'Construction Series', label: 'Construction Series', category: 'themed_series', note: 'Themed Series' },
+
+      { key: 'HIPPERS', label: 'HIPPERS', category: 'hippers_seasonal', note: 'Attachable Figures' },
+      { key: 'Hanging Figure -Christmas Style-', label: 'Hanging Figure -Christmas Style-', category: 'hippers_seasonal', note: 'Seasonal Figure' },
+
+      { key: 'Strap Accessories Series 1', label: 'Strap Series 1', category: 'straps_charms', note: 'Strap Accessories' },
+      { key: 'Strap Accessories Series 2', label: 'Strap Series 2', category: 'straps_charms', note: 'Strap Accessories' },
+      { key: 'Strap Accessories Series 3', label: 'Strap Series 3', category: 'straps_charms', note: 'Strap Accessories' },
+      { key: 'Strap Accessories Series 4', label: 'Strap Series 4', category: 'straps_charms', note: 'Capsule Strap Series 4' },
+      { key: 'Reflector Charm', label: 'Reflector Charm', category: 'straps_charms', note: 'Charm Accessory' },
+
+      { key: 'Plush', label: 'Plush', category: 'plush_accessories', note: 'SMISKI Plush' },
+      { key: 'Touch Light', label: 'Touch Light', category: 'plush_accessories', note: 'SMISKI Touch Light' },
+      { key: 'Bath & Everyday Accessories', label: 'Bath & Everyday Accessories', category: 'plush_accessories', note: 'Toothbrush Stands & Lights' }
+    ];
+
+    const CATALOG_ITEMS = [
+      // --- SERIES 1 ---
+      { id: 's1-lounging', category: 'original_series', collection: 'Series 1', name: 'Lounging', secret: false },
+      { id: 's1-hiding', category: 'original_series', collection: 'Series 1', name: 'Hiding', secret: false },
+      { id: 's1-peeking', category: 'original_series', collection: 'Series 1', name: 'Peeking', secret: false },
+      { id: 's1-looking-back', category: 'original_series', collection: 'Series 1', name: 'Looking Back', secret: false },
+      { id: 's1-hugging-knees', category: 'original_series', collection: 'Series 1', name: 'Hugging Knees', secret: false },
+      { id: 's1-sitting', category: 'original_series', collection: 'Series 1', name: 'Sitting', secret: false },
+      { id: 's1-secret', category: 'original_series', collection: 'Series 1', name: 'Smiski with Mini (Secret)', secret: true },
+
+      // --- SERIES 2 ---
+      { id: 's2-climbing', category: 'original_series', collection: 'Series 2', name: 'Climbing', secret: false },
+      { id: 's2-daydreaming', category: 'original_series', collection: 'Series 2', name: 'Daydreaming', secret: false },
+      { id: 's2-pushing', category: 'original_series', collection: 'Series 2', name: 'Pushing', secret: false },
+      { id: 's2-peeping', category: 'original_series', collection: 'Series 2', name: 'Peeping', secret: false },
+      { id: 's2-kneeling', category: 'original_series', collection: 'Series 2', name: 'Kneeling', secret: false },
+      { id: 's2-listening', category: 'original_series', collection: 'Series 2', name: 'Listening', secret: false },
+      { id: 's2-secret', category: 'original_series', collection: 'Series 2', name: 'Sprout / Twin (Secret)', secret: true },
+
+      // --- SERIES 3 ---
+      { id: 's3-bridge', category: 'original_series', collection: 'Series 3', name: 'Bridge', secret: false },
+      { id: 's3-peeping-up', category: 'original_series', collection: 'Series 3', name: 'Peeping Up', secret: false },
+      { id: 's3-handstand', category: 'original_series', collection: 'Series 3', name: 'Handstand', secret: false },
+      { id: 's3-climbing-up', category: 'original_series', collection: 'Series 3', name: 'Climbing', secret: false },
+      { id: 's3-little-group', category: 'original_series', collection: 'Series 3', name: 'Little Smiski Group', secret: false },
+      { id: 's3-hiding-box', category: 'original_series', collection: 'Series 3', name: 'Hiding', secret: false },
+      { id: 's3-secret', category: 'original_series', collection: 'Series 3', name: 'Rudolph / Reindeer (Secret)', secret: true },
+
+      // --- SERIES 4 ---
+      { id: 's4-lazying', category: 'original_series', collection: 'Series 4', name: 'Lazying', secret: false },
+      { id: 's4-relaxing', category: 'original_series', collection: 'Series 4', name: 'Relaxing', secret: false },
+      { id: 's4-sneaking', category: 'original_series', collection: 'Series 4', name: 'Sneaking', secret: false },
+      { id: 's4-scared', category: 'original_series', collection: 'Series 4', name: 'Scared', secret: false },
+      { id: 's4-stuck', category: 'original_series', collection: 'Series 4', name: 'Stuck', secret: false },
+      { id: 's4-defeated', category: 'original_series', collection: 'Series 4', name: 'Defeated', secret: false },
+      { id: 's4-secret', category: 'original_series', collection: 'Series 4', name: 'Angel / Cherub (Secret)', secret: true },
+
+      // --- BATH SERIES ---
+      { id: 'bath-shampooing', category: 'themed_series', collection: 'Bath Series', name: 'Shampooing', secret: false },
+      { id: 'bath-not-looking', category: 'themed_series', collection: 'Bath Series', name: 'Not Looking', secret: false },
+      { id: 'bath-dazed', category: 'themed_series', collection: 'Bath Series', name: 'Dazed', secret: false },
+      { id: 'bath-looking', category: 'themed_series', collection: 'Bath Series', name: 'Looking', secret: false },
+      { id: 'bath-duck', category: 'themed_series', collection: 'Bath Series', name: 'Duck', secret: false },
+      { id: 'bath-scrubbing', category: 'themed_series', collection: 'Bath Series', name: 'Scrubbing', secret: false },
+      { id: 'bath-secret', category: 'themed_series', collection: 'Bath Series', name: 'Waterdrop (Secret)', secret: true },
+
+      // --- TOILET SERIES ---
+      { id: 'toi-resting', category: 'themed_series', collection: 'Toilet Series', name: 'Resting', secret: false },
+      { id: 'toi-little-smelly', category: 'themed_series', collection: 'Toilet Series', name: 'Little Smelly', secret: false },
+      { id: 'toi-helping-out', category: 'themed_series', collection: 'Toilet Series', name: 'Helping Out', secret: false },
+      { id: 'toi-holding-in', category: 'themed_series', collection: 'Toilet Series', name: 'Holding In', secret: false },
+      { id: 'toi-squatting', category: 'themed_series', collection: 'Toilet Series', name: 'Squatting', secret: false },
+      { id: 'toi-peek-a-boo', category: 'themed_series', collection: 'Toilet Series', name: 'Peek-A-Boo', secret: false },
+      { id: 'toi-secret', category: 'themed_series', collection: 'Toilet Series', name: 'Toilet Water (Secret)', secret: true },
+
+      // --- LIVING SERIES ---
+      { id: 'liv-daydreaming', category: 'themed_series', collection: 'Living Series', name: 'Daydreaming', secret: false },
+      { id: 'liv-playing', category: 'themed_series', collection: 'Living Series', name: 'Playing', secret: false },
+      { id: 'liv-hiding', category: 'themed_series', collection: 'Living Series', name: 'Hiding', secret: false },
+      { id: 'liv-nap-time', category: 'themed_series', collection: 'Living Series', name: 'Nap Time', secret: false },
+      { id: 'liv-lifting', category: 'themed_series', collection: 'Living Series', name: 'Lifting', secret: false },
+      { id: 'liv-thinking', category: 'themed_series', collection: 'Living Series', name: 'Thinking', secret: false },
+      { id: 'liv-secret', category: 'themed_series', collection: 'Living Series', name: 'Maneki-neko Cat (Secret)', secret: true },
+
+      // --- BED SERIES ---
+      { id: 'bed-fussing', category: 'themed_series', collection: 'Bed Series', name: 'Fussing', secret: false },
+      { id: 'bed-reading', category: 'themed_series', collection: 'Bed Series', name: 'Reading', secret: false },
+      { id: 'bed-co-sleeping', category: 'themed_series', collection: 'Bed Series', name: 'Co-Sleeping', secret: false },
+      { id: 'bed-at-sleep', category: 'themed_series', collection: 'Bed Series', name: 'At Sleep', secret: false },
+      { id: 'bed-storytime', category: 'themed_series', collection: 'Bed Series', name: 'Storytime', secret: false },
+      { id: 'bed-crying', category: 'themed_series', collection: 'Bed Series', name: 'Crying', secret: false },
+      { id: 'bed-secret', category: 'themed_series', collection: 'Bed Series', name: 'Crescent Moon (Secret)', secret: true },
+
+      // --- YOGA SERIES ---
+      { id: 'yoga-lotus', category: 'themed_series', collection: 'Yoga Series', name: 'Lotus Pose', secret: false },
+      { id: 'yoga-twist', category: 'themed_series', collection: 'Yoga Series', name: 'Twist Pose', secret: false },
+      { id: 'yoga-ship', category: 'themed_series', collection: 'Yoga Series', name: 'Ship Pose', secret: false },
+      { id: 'yoga-triangle', category: 'themed_series', collection: 'Yoga Series', name: 'Triangle Pose', secret: false },
+      { id: 'yoga-shoulders', category: 'themed_series', collection: 'Yoga Series', name: 'Shoulders Pose', secret: false },
+      { id: 'yoga-tree', category: 'themed_series', collection: 'Yoga Series', name: 'Tree Pose', secret: false },
+      { id: 'yoga-secret', category: 'themed_series', collection: 'Yoga Series', name: 'Dandelion (Secret)', secret: true },
+
+      // --- CHEER SERIES ---
+      { id: 'cheer-marching', category: 'themed_series', collection: 'Cheer Series', name: 'Marching', secret: false },
+      { id: 'cheer-drums', category: 'themed_series', collection: 'Cheer Series', name: 'Drums', secret: false },
+      { id: 'cheer-dancing', category: 'themed_series', collection: 'Cheer Series', name: 'Dancing', secret: false },
+      { id: 'cheer-on-your-side', category: 'themed_series', collection: 'Cheer Series', name: 'On Your Side', secret: false },
+      { id: 'cheer-cheering', category: 'themed_series', collection: 'Cheer Series', name: 'Cheering', secret: false },
+      { id: 'cheer-little-cheer', category: 'themed_series', collection: 'Cheer Series', name: 'Little Cheer', secret: false },
+      { id: 'cheer-secret', category: 'themed_series', collection: 'Cheer Series', name: 'Angel Cheer (Secret)', secret: true },
+
+      // --- MUSEUM SERIES ---
+      { id: 'mus-fujin-raijin', category: 'themed_series', collection: 'Museum Series', name: 'Fujin & Raijin', secret: false },
+      { id: 'mus-bacchus', category: 'themed_series', collection: 'Museum Series', name: 'Bacchus', secret: false },
+      { id: 'mus-velazquez', category: 'themed_series', collection: 'Museum Series', name: 'Velazquez', secret: false },
+      { id: 'mus-pearl-earring', category: 'themed_series', collection: 'Museum Series', name: 'Pearl Earring', secret: false },
+      { id: 'mus-the-source', category: 'themed_series', collection: 'Museum Series', name: 'The Source', secret: false },
+      { id: 'mus-dali', category: 'themed_series', collection: 'Museum Series', name: 'Dali', secret: false },
+      { id: 'mus-secret', category: 'themed_series', collection: 'Museum Series', name: 'Tutankhamun (Secret)', secret: true },
+
+      // --- @WORK SERIES ---
+      { id: 'work-approving', category: 'themed_series', collection: '@Work Series', name: 'Approving', secret: false },
+      { id: 'work-researching', category: 'themed_series', collection: '@Work Series', name: 'Researching', secret: false },
+      { id: 'work-presenting', category: 'themed_series', collection: '@Work Series', name: 'Presenting', secret: false },
+      { id: 'work-good-idea', category: 'themed_series', collection: '@Work Series', name: 'Good Idea', secret: false },
+      { id: 'work-on-the-road', category: 'themed_series', collection: '@Work Series', name: 'On the Road', secret: false },
+      { id: 'work-group-think', category: 'themed_series', collection: '@Work Series', name: 'Group Think', secret: false },
+      { id: 'work-secret', category: 'themed_series', collection: '@Work Series', name: 'Good Luck Cat (Secret)', secret: true },
+
+      // --- DRESSING SERIES ---
+      { id: 'dress-underpants', category: 'themed_series', collection: 'Dressing Series', name: 'Underpants', secret: false },
+      { id: 'dress-struggling', category: 'themed_series', collection: 'Dressing Series', name: 'Struggling', secret: false },
+      { id: 'dress-loose-pants', category: 'themed_series', collection: 'Dressing Series', name: 'Loose Pants', secret: false },
+      { id: 'dress-socks', category: 'themed_series', collection: 'Dressing Series', name: 'Putting on Socks', secret: false },
+      { id: 'dress-sweater', category: 'themed_series', collection: 'Dressing Series', name: 'Sweater', secret: false },
+      { id: 'dress-tight-pants', category: 'themed_series', collection: 'Dressing Series', name: 'Tight Pants', secret: false },
+      { id: 'dress-secret', category: 'themed_series', collection: 'Dressing Series', name: 'Costume (Secret)', secret: true },
+
+      // --- EXERCISING SERIES ---
+      { id: 'ex-aerobics', category: 'themed_series', collection: 'Exercising Series', name: 'Aerobics', secret: false },
+      { id: 'ex-crunches', category: 'themed_series', collection: 'Exercising Series', name: 'Doing Crunches', secret: false },
+      { id: 'ex-stretch', category: 'themed_series', collection: 'Exercising Series', name: 'Stretch', secret: false },
+      { id: 'ex-dumbbell', category: 'themed_series', collection: 'Exercising Series', name: 'Dumbbell', secret: false },
+      { id: 'ex-hoop', category: 'themed_series', collection: 'Exercising Series', name: 'Hoop', secret: false },
+      { id: 'ex-balance', category: 'themed_series', collection: 'Exercising Series', name: 'Balance', secret: false },
+      { id: 'ex-secret', category: 'themed_series', collection: 'Exercising Series', name: 'Flexing (Secret)', secret: true },
+
+      // --- MOVING SERIES ---
+      { id: 'mov-carrying-box', category: 'themed_series', collection: 'Moving Series', name: 'Carrying Box', secret: false },
+      { id: 'mov-carrying-ladder', category: 'themed_series', collection: 'Moving Series', name: 'Carrying Ladder', secret: false },
+      { id: 'mov-falling-down', category: 'themed_series', collection: 'Moving Series', name: 'Falling Down', secret: false },
+      { id: 'mov-green-thumb', category: 'themed_series', collection: 'Moving Series', name: 'Green Thumb', secret: false },
+      { id: 'mov-decorating', category: 'themed_series', collection: 'Moving Series', name: 'Decorating', secret: false },
+      { id: 'mov-balancing-boxes', category: 'themed_series', collection: 'Moving Series', name: 'Balancing Boxes', secret: false },
+      { id: 'mov-secret', category: 'themed_series', collection: 'Moving Series', name: 'Moving Day (Secret)', secret: true },
+
+      // --- SUNDAY SERIES ---
+      { id: 'sun-blowing-bubbles', category: 'themed_series', collection: 'Sunday Series', name: 'Blowing Bubbles', secret: false },
+      { id: 'sun-sing-along', category: 'themed_series', collection: 'Sunday Series', name: 'Sing-Along', secret: false },
+      { id: 'sun-paper-airplane', category: 'themed_series', collection: 'Sunday Series', name: 'Paper Airplane', secret: false },
+      { id: 'sun-sunbathing', category: 'themed_series', collection: 'Sunday Series', name: 'Sunbathing', secret: false },
+      { id: 'sun-watering', category: 'themed_series', collection: 'Sunday Series', name: 'Watering', secret: false },
+      { id: 'sun-gardening', category: 'themed_series', collection: 'Sunday Series', name: 'Gardening', secret: false },
+      { id: 'sun-secret', category: 'themed_series', collection: 'Sunday Series', name: 'Dog Walk (Secret)', secret: true },
+
+      // --- BIRTHDAY SERIES ---
+      { id: 'bday-cake', category: 'themed_series', collection: 'Birthday Series', name: 'Birthday Cake', secret: false },
+      { id: 'bday-gift', category: 'themed_series', collection: 'Birthday Series', name: 'Holding Gift', secret: false },
+      { id: 'bday-balloon', category: 'themed_series', collection: 'Birthday Series', name: 'Balloon', secret: false },
+      { id: 'bday-horn', category: 'themed_series', collection: 'Birthday Series', name: 'Party Horn', secret: false },
+      { id: 'bday-toast', category: 'themed_series', collection: 'Birthday Series', name: 'Toast', secret: false },
+      { id: 'bday-hat', category: 'themed_series', collection: 'Birthday Series', name: 'Party Hat', secret: false },
+      { id: 'bday-secret', category: 'themed_series', collection: 'Birthday Series', name: 'Celebration Secret', secret: true },
+
+      // --- CONSTRUCTION SERIES ---
+      { id: 'const-hammer', category: 'themed_series', collection: 'Construction Series', name: 'Hammering', secret: false },
+      { id: 'const-blueprint', category: 'themed_series', collection: 'Construction Series', name: 'Checking Blueprint', secret: false },
+      { id: 'const-cone', category: 'themed_series', collection: 'Construction Series', name: 'Traffic Cone', secret: false },
+      { id: 'const-wrench', category: 'themed_series', collection: 'Construction Series', name: 'Wrench', secret: false },
+      { id: 'const-brick', category: 'themed_series', collection: 'Construction Series', name: 'Carrying Brick', secret: false },
+      { id: 'const-helmet', category: 'themed_series', collection: 'Construction Series', name: 'Hard Hat', secret: false },
+      { id: 'const-secret', category: 'themed_series', collection: 'Construction Series', name: 'Crane / Site Secret', secret: true },
+
+      // --- HIPPERS ---
+      { id: 'hip-looking-out', category: 'hippers_seasonal', collection: 'HIPPERS', name: 'Looking Out', secret: false },
+      { id: 'hip-dozing', category: 'hippers_seasonal', collection: 'HIPPERS', name: 'Dozing', secret: false },
+      { id: 'hip-climbing', category: 'hippers_seasonal', collection: 'HIPPERS', name: 'Climbing', secret: false },
+      { id: 'hip-stuck', category: 'hippers_seasonal', collection: 'HIPPERS', name: 'Stuck', secret: false },
+      { id: 'hip-trying-to-climb', category: 'hippers_seasonal', collection: 'HIPPERS', name: 'Trying to Climb', secret: false },
+      { id: 'hip-upside-down', category: 'hippers_seasonal', collection: 'HIPPERS', name: 'Upside Down', secret: false },
+      { id: 'hip-secret', category: 'hippers_seasonal', collection: 'HIPPERS', name: 'Headphones (Secret)', secret: true },
+
+      // --- HANGING FIGURE -CHRISTMAS STYLE- ---
+      { id: 'xmas-hang-1', category: 'hippers_seasonal', collection: 'Hanging Figure -Christmas Style-', name: 'Hanging Pose A', secret: false },
+      { id: 'xmas-hang-2', category: 'hippers_seasonal', collection: 'Hanging Figure -Christmas Style-', name: 'Hanging Pose B', secret: false },
+      { id: 'xmas-hang-3', category: 'hippers_seasonal', collection: 'Hanging Figure -Christmas Style-', name: 'Hanging Pose C', secret: false },
+      { id: 'xmas-hang-4', category: 'hippers_seasonal', collection: 'Hanging Figure -Christmas Style-', name: 'Hanging Pose D', secret: false },
+      { id: 'xmas-hang-secret', category: 'hippers_seasonal', collection: 'Hanging Figure -Christmas Style-', name: 'Christmas Hanging Secret', secret: true },
+
+      // --- STRAP ACCESSORIES SERIES 1-4 & REFLECTOR CHARM ---
+      { id: 'strap1-1', category: 'straps_charms', collection: 'Strap Accessories Series 1', name: 'Strap Figure 01', secret: false },
+      { id: 'strap1-2', category: 'straps_charms', collection: 'Strap Accessories Series 1', name: 'Strap Figure 02', secret: false },
+      { id: 'strap1-3', category: 'straps_charms', collection: 'Strap Accessories Series 1', name: 'Strap Figure 03', secret: false },
+      { id: 'strap1-secret', category: 'straps_charms', collection: 'Strap Accessories Series 1', name: 'Strap Series 1 Secret', secret: true },
+
+      { id: 'strap2-1', category: 'straps_charms', collection: 'Strap Accessories Series 2', name: 'Strap Figure 01', secret: false },
+      { id: 'strap2-2', category: 'straps_charms', collection: 'Strap Accessories Series 2', name: 'Strap Figure 02', secret: false },
+      { id: 'strap2-3', category: 'straps_charms', collection: 'Strap Accessories Series 2', name: 'Strap Figure 03', secret: false },
+      { id: 'strap2-secret', category: 'straps_charms', collection: 'Strap Accessories Series 2', name: 'Strap Series 2 Secret', secret: true },
+
+      { id: 'strap3-1', category: 'straps_charms', collection: 'Strap Accessories Series 3', name: 'Strap Figure 01', secret: false },
+      { id: 'strap3-2', category: 'straps_charms', collection: 'Strap Accessories Series 3', name: 'Strap Figure 02', secret: false },
+      { id: 'strap3-3', category: 'straps_charms', collection: 'Strap Accessories Series 3', name: 'Strap Figure 03', secret: false },
+      { id: 'strap3-secret', category: 'straps_charms', collection: 'Strap Accessories Series 3', name: 'Strap Series 3 Secret', secret: true },
+
+      { id: 'strap4-1', category: 'straps_charms', collection: 'Strap Accessories Series 4', name: 'Capsule Strap 01', secret: false },
+      { id: 'strap4-2', category: 'straps_charms', collection: 'Strap Accessories Series 4', name: 'Capsule Strap 02', secret: false },
+      { id: 'strap4-3', category: 'straps_charms', collection: 'Strap Accessories Series 4', name: 'Capsule Strap 03', secret: false },
+      { id: 'strap4-secret', category: 'straps_charms', collection: 'Strap Accessories Series 4', name: 'Capsule Strap Series 4 Secret', secret: true },
+
+      { id: 'refl-1', category: 'straps_charms', collection: 'Reflector Charm', name: 'Smiski Reflector Charm', secret: false },
+
+      // --- PLUSH & TOUCH LIGHT ---
+      { id: 'plush-sitting', category: 'plush_accessories', collection: 'Plush', name: 'Sitting Plush', secret: false },
+      { id: 'plush-lying', category: 'plush_accessories', collection: 'Plush', name: 'Lying Down Plush', secret: false },
+      { id: 'plush-keychain', category: 'plush_accessories', collection: 'Plush', name: 'Plush Keychain Charm', secret: false },
+
+      { id: 'touch-light-main', category: 'plush_accessories', collection: 'Touch Light', name: 'SMISKI Touch Light', secret: false },
+
+      // --- BATH & EVERYDAY ACCESSORIES ---
+      { id: 'acc-tb-green-sit', category: 'plush_accessories', collection: 'Bath & Everyday Accessories', name: 'Toothbrush Stand: Sitting (Green)', secret: false },
+      { id: 'acc-tb-green-hug', category: 'plush_accessories', collection: 'Bath & Everyday Accessories', name: 'Toothbrush Stand: Hugging (Green)', secret: false },
+      { id: 'acc-tb-blue-sit', category: 'plush_accessories', collection: 'Bath & Everyday Accessories', name: 'Toothbrush Stand: Sitting (Blue)', secret: false },
+      { id: 'acc-tb-blue-hug', category: 'plush_accessories', collection: 'Bath & Everyday Accessories', name: 'Toothbrush Stand: Hugging (Blue)', secret: false },
+      { id: 'acc-sensor-light', category: 'plush_accessories', collection: 'Bath & Everyday Accessories', name: 'Classic Sensor Light', secret: false },
+      { id: 'acc-bobbing-head', category: 'plush_accessories', collection: 'Bath & Everyday Accessories', name: 'Standing Bobbing Head', secret: false }
+    ];
+
+    /* =====================================================================
+       2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY_ITEMS = 'smiski_catalog_items_v5';
+    const STORAGE_KEY_SCOPE = 'smiski_catalog_scope_v5';
+    const STORAGE_KEY_PHOTOS = 'smiski_catalog_photos_v5';
+    const STORAGE_KEY_GLOW = 'smiski_catalog_glow_v5';
+
+    const ALL_COLLECTION_KEYS = INDIVIDUAL_COLLECTIONS.map(c => c.key);
+
+    const DEFAULT_SCOPE = {
+      configured: false,
+      categories: CATEGORIES.map(c => c.id),
+      collections: [...ALL_COLLECTION_KEYS],
+      secretMode: 'include' // 'include' | 'only' | 'exclude'
+    };
+
+    let itemState = loadJSON(STORAGE_KEY_ITEMS, {});
+    let photoState = loadJSON(STORAGE_KEY_PHOTOS, {});
+    let scopeState = loadJSON(STORAGE_KEY_SCOPE, { ...DEFAULT_SCOPE });
+    let glowMode = loadJSON(STORAGE_KEY_GLOW, false);
+
+    if (!Array.isArray(scopeState.categories)) scopeState.categories = [...DEFAULT_SCOPE.categories];
+    if (!Array.isArray(scopeState.collections)) scopeState = { ...scopeState, collections: [...ALL_COLLECTION_KEYS] };
+    if (!['include', 'only', 'exclude'].includes(scopeState.secretMode)) scopeState.secretMode = 'include';
+
+    let activeTab = 'overview'; // 'overview' | collection key | 'secrets' | 'wishlist'
+    let filterStatus = 'all'; // 'all' | 'collected' | 'missing' | 'wishlist'
+    let searchQuery = '';
+    let activePhotoItemId = null;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+        return true;
+      } catch (err) {
+        showToast('Browser storage full. Remove a few photos to free space.');
+        return false;
+      }
+    }
+
+    function getItemRecord(id) {
+      if (!itemState[id]) {
+        itemState[id] = { owned: false, count: 0, wishlist: false, note: '' };
+      }
+      return itemState[id];
+    }
+
+    function getItemsInScope(scope = scopeState) {
+      return CATALOG_ITEMS.filter(item => {
+        if (!scope.categories.includes(item.category)) return false;
+        if (!scope.collections.includes(item.collection)) return false;
+        if (scope.secretMode === 'only' && !item.secret) return false;
+        if (scope.secretMode === 'exclude' && item.secret) return false;
+        return true;
+      });
+    }
+
+    function computeOwnedMetrics(items) {
+      let uniqueOwned = 0;
+      let totalWithDupes = 0;
+      items.forEach(item => {
+        const rec = itemState[item.id];
+        if (rec && rec.owned) {
+          uniqueOwned += 1;
+          totalWithDupes += Math.max(1, Number(rec.count) || 1);
+        }
+      });
+      return { uniqueOwned, totalWithDupes };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /* =====================================================================
+       3. GLOW MODE TOGGLE
+       ===================================================================== */
+    function applyGlowMode() {
+      document.documentElement.classList.toggle('glow-mode', !!glowMode);
+      const label = document.getElementById('glowToggleLabel');
+      if (label) label.textContent = glowMode ? 'Paper Mode' : 'Glow Mode';
+    }
+
+    function toggleGlowMode() {
+      glowMode = !glowMode;
+      saveJSON(STORAGE_KEY_GLOW, glowMode);
+      applyGlowMode();
+    }
+
+    document.getElementById('btnGlowDesktop').addEventListener('click', toggleGlowMode);
+    document.getElementById('btnGlowMobile').addEventListener('click', toggleGlowMode);
+
+    /* =====================================================================
+       4. DOM REFERENCES & TOAST
+       ===================================================================== */
+    const mainTabBar = document.getElementById('mainTabBar');
+    const overviewView = document.getElementById('overviewView');
+    const overviewStatsGrid = document.getElementById('overviewStatsGrid');
+    const overviewCardsGrid = document.getElementById('overviewCardsGrid');
+
+    const checklistView = document.getElementById('checklistView');
+    const activeTabTitle = document.getElementById('activeTabTitle');
+    const resultsCount = document.getElementById('resultsCount');
+    const catalogGrid = document.getElementById('catalogGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    const headerProgressText = document.getElementById('headerProgressText');
+    const headerProgressBar = document.getElementById('headerProgressBar');
+    const headerWishlistStat = document.getElementById('headerWishlistStat');
+    const headerOwnedStat = document.getElementById('headerOwnedStat');
+
+    const searchInput = document.getElementById('searchInput');
+    const statusBtns = document.querySelectorAll('.status-btn');
+    const photoFileInput = document.getElementById('photoFileInput');
+
+    const scopeModal = document.getElementById('scopeModal');
+    const scopeCategoriesContainer = document.getElementById('scopeCategoriesContainer');
+    const scopeSeriesContainer = document.getElementById('scopeSeriesContainer');
+    const scopePreviewCount = document.getElementById('scopePreviewCount');
+
+    const backupModal = document.getElementById('backupModal');
+    const shareCodeTextarea = document.getElementById('shareCodeTextarea');
+    const chkIncludePhotos = document.getElementById('chkIncludePhotos');
+
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2300);
+    }
+
+    /* =====================================================================
+       5. INDIVIDUAL TABS & HEADER PROGRESS
+       ===================================================================== */
+    function getAvailableTabs() {
+      const scoped = getItemsInScope();
+      const tabs = [{ id: 'overview', label: 'Overview', count: scoped.length }];
+
+      INDIVIDUAL_COLLECTIONS.forEach(col => {
+        const items = scoped.filter(i => i.collection === col.key);
+        if (items.length > 0) {
+          tabs.push({ id: col.key, label: col.label, count: items.length });
+        }
+      });
+
+      const secretsCount = scoped.filter(i => i.secret).length;
+      if (secretsCount > 0) {
+        tabs.push({ id: 'secrets', label: 'Secrets', count: secretsCount });
+      }
+
+      const wishlistCount = scoped.filter(i => getItemRecord(i.id).wishlist).length;
+      tabs.push({ id: 'wishlist', label: 'Wishlist', count: wishlistCount });
+
+      return tabs;
+    }
+
+    function renderTabBar() {
+      const tabs = getAvailableTabs();
+      if (!tabs.some(t => t.id === activeTab)) {
+        activeTab = 'overview';
+      }
+
+      mainTabBar.innerHTML = tabs.map(t => {
+        const isActive = t.id === activeTab;
+        return `
+          <button
+            type="button"
+            data-tab="${escapeHtml(t.id)}"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition ${
+              isActive
+                ? 'bg-accent-soft text-accent border-strong font-semibold'
+                : 'bg-transparent text-muted border-transparent hover:text-ink hover:bg-tint-soft'
+            }"
+          >
+            <span>${escapeHtml(t.label)}</span>
+            <span class="text-[10px] tabular px-1.5 py-0.5 rounded-full ${
+              isActive ? 'bg-surface text-accent' : 'bg-tint text-muted'
+            }">${t.count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    mainTabBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-tab]');
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      renderApp();
+    });
+
+    function updateHeaderProgress() {
+      const scoped = getItemsInScope();
+      const total = scoped.length;
+      const { uniqueOwned, totalWithDupes } = computeOwnedMetrics(scoped);
+      const wishlist = scoped.filter(item => {
+        const rec = itemState[item.id];
+        return rec && rec.wishlist;
+      }).length;
+
+      const pct = total > 0 ? Math.round((uniqueOwned / total) * 100) : 0;
+      headerProgressText.innerHTML = `${uniqueOwned} / ${total} unique &bull; ${pct}%`;
+      headerProgressBar.style.width = `${pct}%`;
+      headerWishlistStat.textContent = `${wishlist} wishlist`;
+      headerOwnedStat.innerHTML = `Owned: ${uniqueOwned} unique &bull; ${totalWithDupes} w/ dupes`;
+    }
+
+    /* =====================================================================
+       6. OVERVIEW DASHBOARD
+       ===================================================================== */
+    function renderOverview() {
+      const scoped = getItemsInScope();
+      const total = scoped.length;
+      const { uniqueOwned, totalWithDupes } = computeOwnedMetrics(scoped);
+      const secretsTotal = scoped.filter(i => i.secret).length;
+      const secretsOwned = scoped.filter(i => i.secret && getItemRecord(i.id).owned).length;
+      const wishlistCount = scoped.filter(i => getItemRecord(i.id).wishlist).length;
+
+      overviewStatsGrid.innerHTML = [
+        {
+          label: 'COLLECTED',
+          value: `${uniqueOwned} / ${total}`,
+          sub: `${total > 0 ? Math.round((uniqueOwned / total) * 100) : 0}% unique complete`
+        },
+        {
+          label: 'SECRETS FOUND',
+          value: `${secretsOwned} / ${secretsTotal}`,
+          sub: 'In active scope'
+        },
+        {
+          label: 'WISHLIST',
+          value: `${wishlistCount}`,
+          sub: 'Marked to find'
+        },
+        {
+          label: 'OWNED',
+          value: `${uniqueOwned} / ${totalWithDupes}`,
+          sub: `${uniqueOwned} without dupes &bull; ${totalWithDupes} with dupes`
+        }
+      ].map(stat => `
+        <div class="bg-surface border border-line rounded-lg p-3.5" style="box-shadow: var(--card-shadow);">
+          <p class="text-[11px] uppercase tracking-wider font-medium text-muted">${stat.label}</p>
+          <p class="text-xl font-semibold text-ink tabular mt-1">${stat.value}</p>
+          <p class="text-[11px] text-muted mt-0.5 tabular">${stat.sub}</p>
+        </div>
+      `).join('');
+
+      const cards = [];
+      INDIVIDUAL_COLLECTIONS.forEach(col => {
+        const items = scoped.filter(i => i.collection === col.key);
+        if (items.length === 0) return;
+        const cOwned = items.filter(i => getItemRecord(i.id).owned).length;
+        const pct = Math.round((cOwned / items.length) * 100);
+        cards.push({
+          tabId: col.key,
+          title: col.label,
+          meta: col.note,
+          owned: cOwned,
+          total: items.length,
+          pct
+        });
+      });
+
+      if (secretsTotal > 0) {
+        cards.push({
+          tabId: 'secrets',
+          title: 'Secrets',
+          meta: 'All secrets in active scope',
+          owned: secretsOwned,
+          total: secretsTotal,
+          pct: Math.round((secretsOwned / secretsTotal) * 100)
+        });
+      }
+
+      overviewCardsGrid.innerHTML = cards.map(c => `
+        <button
+          type="button"
+          data-jump-tab="${escapeHtml(c.tabId)}"
+          class="text-left bg-surface border border-line hover:border-strong rounded-lg p-4 transition flex flex-col justify-between gap-4 group"
+          style="box-shadow: var(--card-shadow);"
+        >
+          <div class="flex items-start justify-between gap-2 w-full">
+            <div>
+              <h3 class="text-sm font-semibold text-ink group-hover:text-accent transition">${escapeHtml(c.title)}</h3>
+              <p class="text-[11px] text-muted mt-0.5">${escapeHtml(c.meta)}</p>
+            </div>
+            <svg class="w-4 h-4 text-muted group-hover:text-accent transition shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="w-full space-y-1.5">
+            <div class="flex items-center justify-between text-xs tabular">
+              <span class="font-medium text-ink">${c.owned} / ${c.total}</span>
+              <span class="text-muted">${c.pct}%</span>
+            </div>
+            <div class="h-1.5 w-full bg-tint rounded-full overflow-hidden border border-line">
+              <div class="h-full bg-accent transition-all duration-300" style="width: ${c.pct}%"></div>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    overviewCardsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-jump-tab]');
+      if (!btn) return;
+      activeTab = btn.dataset.jumpTab;
+      renderApp();
+    });
+
+    /* =====================================================================
+       7. INDIVIDUAL COLLECTION CHECKLIST VIEW
+       ===================================================================== */
+    function getItemsForActiveTab() {
+      const scoped = getItemsInScope();
+      if (activeTab === 'secrets') return scoped.filter(i => i.secret);
+      if (activeTab === 'wishlist') return scoped.filter(i => getItemRecord(i.id).wishlist);
+      return scoped.filter(i => i.collection === activeTab);
+    }
+
+    function updateStatusButtons() {
+      statusBtns.forEach(btn => {
+        const isActive = btn.dataset.status === filterStatus;
+        btn.className = isActive
+          ? 'status-btn px-3 py-1.5 rounded-md text-xs font-medium border btn-primary border-transparent transition'
+          : 'status-btn px-3 py-1.5 rounded-md text-xs font-medium border bg-paper text-muted border-line hover:text-ink hover:border-strong transition';
+      });
+    }
+
+    function renderChecklistView() {
+      const tabItems = getItemsForActiveTab();
+      const tabMeta = getAvailableTabs().find(t => t.id === activeTab);
+      activeTabTitle.textContent = tabMeta ? tabMeta.label : 'Collection';
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = tabItems.filter(item => {
+        const rec = getItemRecord(item.id);
+        if (filterStatus === 'collected' && !rec.owned) return false;
+        if (filterStatus === 'missing' && rec.owned) return false;
+        if (filterStatus === 'wishlist' && !rec.wishlist) return false;
+        if (q) {
+          const hay = `${item.name} ${item.collection} ${item.secret ? 'secret' : ''} ${rec.note || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      resultsCount.textContent = `Showing ${filtered.length} of ${tabItems.length}`;
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      catalogGrid.innerHTML = filtered.map(item => {
+        const rec = getItemRecord(item.id);
+        const count = rec.owned ? Math.max(1, rec.count || 1) : 0;
+        const photoUrl = photoState[item.id] || '';
+
+        return `
+          <article
+            data-id="${item.id}"
+            class="bg-surface border rounded-lg overflow-hidden flex flex-col transition ${
+              rec.owned ? 'border-strong' : 'border-line'
+            }"
+            style="box-shadow: var(--card-shadow);"
+          >
+            <!-- User Photo Slot (Stored Privately in Browser) -->
+            <div class="relative aspect-square bg-tint-soft border-b border-line group">
+              ${photoUrl ? `
+                <img src="${photoUrl}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" />
+                <div class="absolute top-2 right-2 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                  <button type="button" data-action="upload-photo" title="Replace photo" class="p-1.5 rounded-md bg-surface/95 text-ink border border-line hover:bg-tint transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </button>
+                  <button type="button" data-action="remove-photo" title="Remove photo" class="p-1.5 rounded-md bg-surface/95 text-ink border border-line hover:bg-tint transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              ` : `
+                <button type="button" data-action="upload-photo" class="w-full h-full flex flex-col items-center justify-center gap-1.5 text-muted hover:text-ink hover:bg-tint transition p-4">
+                  <div class="w-10 h-10 rounded-full border border-dashed border-strong flex items-center justify-center bg-surface">
+                    <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </div>
+                  <span class="text-[11px] font-medium">Add your photo</span>
+                </button>
+              `}
+
+              ${item.secret ? `
+                <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded btn-primary text-[10px] font-semibold uppercase tracking-wider">
+                  Secret
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Item Details & Controls -->
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider font-medium text-muted truncate">
+                    ${escapeHtml(item.collection)}
+                  </p>
+                  <h3 class="text-sm font-semibold text-ink leading-snug mt-0.5 truncate" title="${escapeHtml(item.name)}">
+                    ${escapeHtml(item.name)}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  data-action="toggle-wishlist"
+                  aria-label="Toggle wishlist"
+                  title="Toggle wishlist"
+                  class="p-1.5 rounded-md border transition shrink-0 ${
+                    rec.wishlist
+                      ? 'bg-accent-soft text-accent border-strong'
+                      : 'bg-paper text-muted border-line hover:text-ink'
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${rec.wishlist ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                <button
+                  type="button"
+                  data-action="toggle-owned"
+                  class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border transition ${
+                    rec.owned
+                      ? 'btn-primary border-transparent'
+                      : 'bg-paper text-ink border-line hover:bg-tint-soft hover:border-strong'
+                  }"
+                >
+                  ${rec.owned ? `
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Collected</span>
+                  ` : `<span>Mark collected</span>`}
+                </button>
+
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-paper border border-line text-xs">
+                  <span class="text-muted text-[11px] font-medium">Quantity</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="dec-count" aria-label="Decrease quantity" class="w-5 h-5 rounded border border-line bg-surface text-ink flex items-center justify-center hover:bg-tint transition">&minus;</button>
+                    <span class="w-5 text-center font-semibold text-ink tabular">${count}</span>
+                    <button type="button" data-action="inc-count" aria-label="Increase quantity" class="w-5 h-5 rounded border border-line bg-surface text-ink flex items-center justify-center hover:bg-tint transition">+</button>
+                  </div>
+                </div>
+
+                <input
+                  type="text"
+                  data-action="edit-note"
+                  value="${escapeHtml(rec.note || '')}"
+                  placeholder="Notes (location, trade, box)..."
+                  class="w-full px-2.5 py-1.5 rounded-md bg-surface border border-line text-xs text-ink placeholder:text-muted/70 transition"
+                />
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderApp() {
+      updateHeaderProgress();
+      renderTabBar();
+      updateStatusButtons();
+
+      if (activeTab === 'overview') {
+        overviewView.classList.remove('hidden');
+        checklistView.classList.add('hidden');
+        renderOverview();
+      } else {
+        overviewView.classList.add('hidden');
+        checklistView.classList.remove('hidden');
+        renderChecklistView();
+      }
+    }
+
+    /* =====================================================================
+       8. CLIENT-SIDE PHOTO COMPRESSION VIA HTML5 CANVAS
+       ===================================================================== */
+    function compressAndStorePhoto(itemId, file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSize = 320;
+          let width = img.width;
+          let height = img.height;
+          if (width > height) {
+            if (width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          photoState[itemId] = canvas.toDataURL('image/jpeg', 0.72);
+          if (saveJSON(STORAGE_KEY_PHOTOS, photoState)) {
+            renderChecklistView();
+            showToast('Photo saved privately on this device');
+          } else {
+            delete photoState[itemId];
+          }
+        };
+        img.onerror = () => showToast('Could not read image file');
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    photoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activePhotoItemId) return;
+      compressAndStorePhoto(activePhotoItemId, file);
+      e.target.value = '';
+      activePhotoItemId = null;
+    });
+
+    /* =====================================================================
+       9. CARD ACTIONS & TOOLBAR FILTERS
+       ===================================================================== */
+    catalogGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const card = btn.closest('article[data-id]');
+      if (!card) return;
+      const id = card.dataset.id;
+      const action = btn.dataset.action;
+      const rec = getItemRecord(id);
+
+      if (action === 'upload-photo') {
+        activePhotoItemId = id;
+        photoFileInput.click();
+        return;
+      }
+      if (action === 'remove-photo') {
+        delete photoState[id];
+        saveJSON(STORAGE_KEY_PHOTOS, photoState);
+        renderChecklistView();
+        showToast('Photo removed');
+        return;
+      }
+      if (action === 'toggle-owned') {
+        rec.owned = !rec.owned;
+        rec.count = rec.owned ? Math.max(1, rec.count || 1) : 0;
+        if (rec.owned && rec.wishlist) rec.wishlist = false;
+      } else if (action === 'inc-count') {
+        rec.owned = true;
+        rec.count = (rec.count || 0) + 1;
+      } else if (action === 'dec-count') {
+        const next = (rec.count || 0) - 1;
+        rec.owned = next > 0;
+        rec.count = Math.max(0, next);
+      } else if (action === 'toggle-wishlist') {
+        rec.wishlist = !rec.wishlist;
+      }
+
+      saveJSON(STORAGE_KEY_ITEMS, itemState);
+      renderApp();
+    });
+
+    catalogGrid.addEventListener('input', (e) => {
+      if (e.target.dataset.action !== 'edit-note') return;
+      const card = e.target.closest('article[data-id]');
+      if (!card) return;
+      getItemRecord(card.dataset.id).note = e.target.value;
+      saveJSON(STORAGE_KEY_ITEMS, itemState);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderChecklistView();
+    });
+
+    statusBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterStatus = btn.dataset.status;
+        updateStatusButtons();
+        renderChecklistView();
+      });
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      filterStatus = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      updateStatusButtons();
+      renderChecklistView();
+    });
+
+    /* =====================================================================
+       10. PERSONALIZED COLLECTION SCOPE MODAL
+       ===================================================================== */
+    let tempScope = null;
+
+    function openScopeModal() {
+      tempScope = {
+        configured: true,
+        categories: [...scopeState.categories],
+        collections: [...scopeState.collections],
+        secretMode: scopeState.secretMode
+      };
+      document.querySelectorAll('input[name="secretMode"]').forEach(r => {
+        r.checked = r.value === tempScope.secretMode;
+      });
+      renderScopeCategories();
+      renderScopeCollections();
+      updateScopePreviewCount();
+      scopeModal.classList.remove('hidden');
+      scopeModal.classList.add('flex');
+    }
+
+    function closeScopeModal() {
+      scopeModal.classList.add('hidden');
+      scopeModal.classList.remove('flex');
+    }
+
+    function renderScopeCategories() {
+      scopeCategoriesContainer.innerHTML = CATEGORIES.map(cat => {
+        const checked = tempScope.categories.includes(cat.id);
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-md border border-line bg-paper hover:bg-tint-soft cursor-pointer">
+            <input type="checkbox" data-scope-category="${cat.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[#4a6b3b]" />
+            <div>
+              <span class="block text-xs font-semibold text-ink">${escapeHtml(cat.label)}</span>
+              <span class="block text-[11px] text-muted">${escapeHtml(cat.desc)}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderScopeCollections() {
+      scopeSeriesContainer.innerHTML = INDIVIDUAL_COLLECTIONS.map(col => {
+        const checked = tempScope.collections.includes(col.key);
+        const count = CATALOG_ITEMS.filter(i => i.collection === col.key).length;
+        const active = tempScope.categories.includes(col.category);
+        return `
+          <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-line cursor-pointer ${active ? 'bg-surface' : 'bg-paper opacity-50'}">
+            <span class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" data-scope-collection="${escapeHtml(col.key)}" ${checked ? 'checked' : ''} class="accent-[#4a6b3b]" />
+              <span class="text-xs text-ink truncate">${escapeHtml(col.label)}</span>
+            </span>
+            <span class="text-[11px] text-muted tabular shrink-0">${count}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function updateScopePreviewCount() {
+      const count = getItemsInScope(tempScope).length;
+      scopePreviewCount.textContent = `${count} item${count === 1 ? '' : 's'} included in your total target`;
+    }
+
+    scopeModal.addEventListener('change', (e) => {
+      if (e.target.name === 'secretMode') {
+        tempScope.secretMode = e.target.value;
+      } else if (e.target.dataset.scopeCategory) {
+        const cid = e.target.dataset.scopeCategory;
+        if (e.target.checked) {
+          if (!tempScope.categories.includes(cid)) tempScope.categories.push(cid);
+        } else {
+          tempScope.categories = tempScope.categories.filter(x => x !== cid);
+        }
+        renderScopeCollections();
+      } else if (e.target.dataset.scopeCollection) {
+        const colKey = e.target.dataset.scopeCollection;
+        if (e.target.checked) {
+          if (!tempScope.collections.includes(colKey)) tempScope.collections.push(colKey);
+        } else {
+          tempScope.collections = tempScope.collections.filter(x => x !== colKey);
+        }
+      }
+      updateScopePreviewCount();
+    });
+
+    document.getElementById('btnScopeSelectAll').addEventListener('click', () => {
+      tempScope.categories = CATEGORIES.map(c => c.id);
+      tempScope.collections = [...ALL_COLLECTION_KEYS];
+      renderScopeCategories();
+      renderScopeCollections();
+      updateScopePreviewCount();
+    });
+
+    document.getElementById('btnScopeClearAll').addEventListener('click', () => {
+      tempScope.collections = [];
+      renderScopeCollections();
+      updateScopePreviewCount();
+    });
+
+    document.getElementById('btnSaveScope').addEventListener('click', () => {
+      scopeState = { ...tempScope, configured: true };
+      saveJSON(STORAGE_KEY_SCOPE, scopeState);
+      activeTab = 'overview';
+      renderApp();
+      closeScopeModal();
+      showToast('Collection scope saved');
+    });
+
+    document.getElementById('btnOpenScope').addEventListener('click', openScopeModal);
+    document.getElementById('btnOverviewEditScope').addEventListener('click', openScopeModal);
+    document.getElementById('btnCloseScope').addEventListener('click', closeScopeModal);
+    scopeModal.addEventListener('click', (e) => {
+      if (e.target === scopeModal && scopeState.configured) closeScopeModal();
+    });
+
+    /* =====================================================================
+       11. BACKUP & SYNC (JSON FILE + SHARE CODE)
+       ===================================================================== */
+    function openBackupModal() {
+      const payload = { v: 5, scope: scopeState, items: itemState };
+      shareCodeTextarea.value = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      backupModal.classList.remove('hidden');
+      backupModal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      backupModal.classList.add('hidden');
+      backupModal.classList.remove('flex');
+    }
+
+    document.getElementById('btnOpenBackup').addEventListener('click', openBackupModal);
+    document.getElementById('btnCloseBackup').addEventListener('click', closeBackupModal);
+    backupModal.addEventListener('click', (e) => {
+      if (e.target === backupModal) closeBackupModal();
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const includePhotos = chkIncludePhotos.checked;
+      const payload = {
+        app: 'Collector Catalog — Unofficial Checklist for Smiski',
+        v: 5,
+        exportedAt: new Date().toISOString(),
+        scope: scopeState,
+        items: itemState,
+        photos: includePhotos ? photoState : {}
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `smiski-catalog-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(includePhotos ? 'JSON exported with photos' : 'JSON exported');
+    });
+
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.items) itemState = parsed.items;
+          if (parsed.scope) scopeState = { ...DEFAULT_SCOPE, ...parsed.scope, configured: true };
+          if (parsed.photos && typeof parsed.photos === 'object' && Object.keys(parsed.photos).length > 0) {
+            photoState = { ...photoState, ...parsed.photos };
+            saveJSON(STORAGE_KEY_PHOTOS, photoState);
+          }
+          saveJSON(STORAGE_KEY_ITEMS, itemState);
+          saveJSON(STORAGE_KEY_SCOPE, scopeState);
+          renderApp();
+          closeBackupModal();
+          showToast('Backup imported successfully');
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnCopyShareCode').addEventListener('click', () => {
+      shareCodeTextarea.select();
+      document.execCommand('copy');
+      showToast('Share code copied');
+    });
+
+    document.getElementById('btnLoadShareCode').addEventListener('click', () => {
+      const raw = shareCodeTextarea.value.trim();
+      if (!raw) {
+        showToast('Paste a share code first');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (parsed.items) itemState = parsed.items;
+        if (parsed.scope) scopeState = { ...DEFAULT_SCOPE, ...parsed.scope, configured: true };
+        saveJSON(STORAGE_KEY_ITEMS, itemState);
+        saveJSON(STORAGE_KEY_SCOPE, scopeState);
+        renderApp();
+        closeBackupModal();
+        showToast('Collection loaded from share code');
+      } catch (err) {
+        showToast('Invalid share code');
+      }
+    });
+
+    /* =====================================================================
+       12. INITIALIZATION
+       ===================================================================== */
+    applyGlowMode();
+    renderApp();
+
+    if (!scopeState.configured) {
+      openScopeModal();
+    }
+  </script>
+</body>
+</html>
